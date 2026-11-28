@@ -4,6 +4,10 @@ import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
+
 public class CustomerDashboardController
 {
     @javafx.fxml.FXML
@@ -61,6 +65,7 @@ public class CustomerDashboardController
 
     @javafx.fxml.FXML
     public void myCartButtonOA(ActionEvent actionEvent) {
+
     }
 
     @javafx.fxml.FXML
@@ -69,6 +74,36 @@ public class CustomerDashboardController
 
     @javafx.fxml.FXML
     public void addToCartButtonOA(ActionEvent actionEvent) {
+        Customer selected = shoesTableView.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            return;
+        }
+
+        int qty = Integer.parseInt(quantityTF.getText());
+        int size = sizeCB.getValue();
+
+        CarEntry entry = new CarEntry(
+                selected.getId(),
+                selected.getName(),
+                selected.getCategory(),
+                size,
+                qty,
+                selected.getPrice() * qty
+        );
+        //cartList.add(entry);
+        try {
+
+            File customerFile = new File("Customer.bin");
+            FileOutputStream fis = new FileOutputStream(customerFile);
+
+
+            ObjectOutputStream oos = new ObjectOutputStream(fis);
+            oos.writeObject(entry);
+            oos.close();
+        }
+        catch (Exception e){
+            e.printStackTrace();
+        }
     }
 
     @javafx.fxml.FXML
