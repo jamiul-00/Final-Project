@@ -52,7 +52,6 @@ public class Customer extends User {
         super(id, password);
         this.shippingAddress = shippingAddress;
     }
-
     public String getShippingAddress() {
         return shippingAddress;
     }
