@@ -12,22 +12,21 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class CustomerCartController
-{
+public class CustomerCartController {
     @javafx.fxml.FXML
     private TableView<Customer> myCartTableView;
     @javafx.fxml.FXML
-    private TableColumn<Customer,Integer> idTC;
+    private TableColumn<Customer, Integer> idTC;
     @javafx.fxml.FXML
-    private TableColumn<Customer,Float> priceTC;
+    private TableColumn<Customer, Float> priceTC;
     @javafx.fxml.FXML
-    private TableColumn<Customer,String> shoeNameTC;
+    private TableColumn<Customer, String> shoeNameTC;
     @javafx.fxml.FXML
-    private TableColumn<Customer,String> categoryTC;
+    private TableColumn<Customer, String> categoryTC;
     @javafx.fxml.FXML
-    private TableColumn<Customer,Integer> quantityTC;
+    private TableColumn<Customer, Integer> quantityTC;
     @javafx.fxml.FXML
-    private TableColumn<Customer,Integer> sizeTC;
+    private TableColumn<Customer, Integer> sizeTC;
     @javafx.fxml.FXML
     private Text shippingAddresssText;
     @javafx.fxml.FXML
@@ -50,8 +49,6 @@ public class CustomerCartController
         phoneNumberText.setText("0171111111");
 
 
-
-
     }
 
     @javafx.fxml.FXML
@@ -65,7 +62,9 @@ public class CustomerCartController
         stage.setScene(new Scene(loader.load()));
         stage.show();
 
+    }
 
     @javafx.fxml.FXML
     public void confirmOrderButtonOA(ActionEvent actionEvent) {
     }
+}
