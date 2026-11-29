@@ -42,5 +42,6 @@
         </columns>
       </TableView>
       <Button layoutX="560.0" layoutY="464.0" mnemonicParsing="false" onAction="#logoutButtonOA" text="LogOut" />
+      <Button layoutX="251.0" layoutY="158.0" mnemonicParsing="false" onAction="#showCatalogButtonOA" text="show Catagol" />
    </children>
 </AnchorPane>

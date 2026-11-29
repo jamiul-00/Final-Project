@@ -8,7 +8,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 
 public class ProductManagerDashboardController
@@ -81,6 +81,15 @@ public class ProductManagerDashboardController
             e.printStackTrace();
 
         }
+        File f = new File("shoes.bin");
+        try {
+            FileInputStream fis = new FileInputStream(f);
+            ObjectInputStream ois = new ObjectInputStream(fis);
+            shoeList = (ArrayList<ProductManager>) ois.readObject();
+            ois.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @javafx.fxml.FXML
@@ -111,4 +120,30 @@ public class ProductManagerDashboardController
         alert.setContentText(content);
         alert.showAndWait();
     }
-}
+
+    @javafx.fxml.FXML
+    public void showCatalogButtonOA(ActionEvent actionEvent) {
+
+        File f = new File("shoes.bin");
+
+        try {
+            FileInputStream fis = new FileInputStream(f);
+            ObjectInputStream ois = new ObjectInputStream(fis);
+
+            shoeList = (ArrayList<ProductManager>) ois.readObject();
+
+            ois.close();
+
+            shoeCatalogTableView.getItems().clear();
+            shoeCatalogTableView.getItems().addAll(shoeList);
+
+
+        } catch (Exception e) {
+            e.printStackTrace();
+
+        }
+    }
+
+
+
+    }

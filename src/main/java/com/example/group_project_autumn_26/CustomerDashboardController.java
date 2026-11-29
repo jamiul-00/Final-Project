@@ -12,6 +12,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
+import java.util.ArrayList;
 
 public class CustomerDashboardController
 {
@@ -40,6 +41,8 @@ public class CustomerDashboardController
     @javafx.fxml.FXML
     private TableColumn<Customer,String> shoeNameTC;
 
+    ArrayList<Customer> shoeList= new ArrayList<>();
+
     @javafx.fxml.FXML
     public void initialize() {
 
@@ -55,6 +58,8 @@ public class CustomerDashboardController
         categoryTC.setCellValueFactory(new PropertyValueFactory<>("category"));
         genderTC.setCellValueFactory(new PropertyValueFactory<>("gender"));
         priceTC.setCellValueFactory(new PropertyValueFactory<>("price"));
+
+
 
         // 3. Load shoes into the table
 

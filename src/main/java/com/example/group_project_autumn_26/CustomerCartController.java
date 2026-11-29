@@ -10,7 +10,11 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.util.ArrayList;
 
 public class CustomerCartController {
     @javafx.fxml.FXML
@@ -33,6 +37,7 @@ public class CustomerCartController {
     private Text totalAmountText;
     @javafx.fxml.FXML
     private Text phoneNumberText;
+    ArrayList<Customer> shoeList= new ArrayList<>();
 
     @javafx.fxml.FXML
     public void initialize() {
@@ -47,6 +52,17 @@ public class CustomerCartController {
 
         shippingAddresssText.setText("Dhanmondi, Dhaka");
         phoneNumberText.setText("0171111111");
+
+
+        File f = new File("CustomerCart.bin");
+        try {
+            FileInputStream fis = new FileInputStream(f);
+            ObjectInputStream ois = new ObjectInputStream(fis);
+            shoeList = (ArrayList<Customer>) ois.readObject();
+            ois.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
 
     }
