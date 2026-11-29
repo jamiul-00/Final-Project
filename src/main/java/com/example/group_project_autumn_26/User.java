@@ -1,6 +1,8 @@
 package com.example.group_project_autumn_26;
 
-public abstract class User {
+import java.io.Serializable;
+
+public abstract class User implements Serializable {
     private final String id;
     private String password;
 

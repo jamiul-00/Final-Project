@@ -1,6 +1,8 @@
 package com.example.group_project_autumn_26;
 
-public class Customer extends User {
+import java.io.Serializable;
+
+public class Customer extends User implements Serializable {
     private String shippingAddress;
     private String name;
     private String category;
