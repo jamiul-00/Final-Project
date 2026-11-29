@@ -1,6 +1,8 @@
 package com.example.group_project_autumn_26;
 
-public class CarEntry {
+import java.io.Serializable;
+
+public class CarEntry implements Serializable {
     private String id;
     private String shoeName;
     private String category;
